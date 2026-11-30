@@ -166,4 +166,3 @@ def test_strategy_save_load_preserves_expected_value(tmp_path: Path) -> None:
     assert expected_returns(game, loaded) == pytest.approx(
         expected_returns(game, original)
     )
-
