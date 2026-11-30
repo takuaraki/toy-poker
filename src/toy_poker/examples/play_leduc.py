@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 from collections.abc import Callable
+from datetime import datetime
 from pathlib import Path
 from typing import Literal, cast
 
@@ -15,9 +16,11 @@ from toy_poker.agents.random import RandomAgent
 from toy_poker.agents.strategy import StrategyAgent
 from toy_poker.core.protocols import Agent, Game
 from toy_poker.core.rng import make_rng
+from toy_poker.core.types import Strategy
 from toy_poker.games.leduc import LeducGame
 from toy_poker.runner.format import format_hand
 from toy_poker.runner.hand import run_hand, run_match
+from toy_poker.runner.hand_log import HandLogMeta, write_hand_log
 from toy_poker.solvers.cfr import load_strategy
 
 
@@ -64,6 +67,17 @@ def build_parser() -> argparse.ArgumentParser:
         default="sample",
         help="StrategyAgent action selection mode (default: sample)",
     )
+    parser.add_argument(
+        "--log-dir",
+        type=Path,
+        default=Path("hands"),
+        help="directory for hand logs when playing vs strategy (default: hands/)",
+    )
+    parser.add_argument(
+        "--no-log",
+        action="store_true",
+        help="disable automatic hand logging vs strategy",
+    )
     return parser
 
 
@@ -81,7 +95,11 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("--strategy requires --human")
 
     game = LeducGame()
-    rng = make_rng(args.seed)
+    if args.seed is not None:
+        seed = args.seed
+    else:
+        seed = int(np.random.default_rng().integers(0, 2**63))
+    rng = make_rng(seed)
 
     if args.human:
         _play_human_game(
@@ -90,6 +108,9 @@ def main(argv: list[str] | None = None) -> None:
             human_seat=args.seat,
             strategy_path=args.strategy,
             mode=args.mode,
+            seed=seed,
+            log_dir=args.log_dir,
+            enable_log=not args.no_log,
         )
         return
 
@@ -109,8 +130,7 @@ def main(argv: list[str] | None = None) -> None:
             print(format_hand(hand_result))
             print()
 
-    seed_label = args.seed if args.seed is not None else "random"
-    print(f"Played {match.num_hands} hands (seed={seed_label})")
+    print(f"Played {match.num_hands} hands (seed={seed})")
     for player, mean in enumerate(match.mean_returns):
         std = match.std_returns[player]
         print(f"P{player} mean return: {mean:+.4f} (std {std:.4f})")
@@ -122,6 +142,9 @@ def _play_human_game(
     human_seat: int,
     strategy_path: Path | None = None,
     mode: str = "sample",
+    seed: int = 0,
+    log_dir: Path = Path("hands"),
+    enable_log: bool = True,
     input_fn: Callable[[str], str] = input,
     output_fn: Callable[[str], None] = print,
 ) -> None:
@@ -131,31 +154,48 @@ def _play_human_game(
         input_fn=input_fn,
         output_fn=output_fn,
     )
-    ai_inner = _build_ai_agent(rng, strategy_path=strategy_path, mode=mode)
+    strategy: Strategy | None = None
+    if strategy_path is not None:
+        strategy = load_strategy(strategy_path)
+    ai_inner = _build_ai_agent(rng, strategy=strategy, mode=mode)
     ai = AnnouncingAgent(ai_inner, player_id=ai_seat, output_fn=output_fn)
     agents: list[Agent] = [human, ai] if human_seat == 0 else [ai, human]
 
     opponent = "Strategy AI" if strategy_path is not None else "Random AI"
+    started_at = datetime.now().astimezone()
     print(f"=== Leduc Hold'em (2p) — Human vs {opponent} ===")
     print(f"You are P{human_seat}. Opponent is P{ai_seat}.")
     if strategy_path is not None:
         print(f"Strategy: {strategy_path} (mode={mode})")
+    print(f"Seed: {seed}")
     result = run_hand(game, agents, rng)
     print()
     print(format_hand(result))
     print()
     _print_returns(result.returns)
 
+    if strategy_path is not None and enable_log:
+        meta = HandLogMeta(
+            game="leduc",
+            human_seat=human_seat,
+            strategy_path=str(strategy_path),
+            mode=mode,
+            seed=seed,
+            started_at=started_at,
+        )
+        txt_path, json_path = write_hand_log(log_dir, result, meta, strategy)
+        print(f"Saved hand log: {txt_path}")
+        print(f"Saved hand log: {json_path}")
+
 
 def _build_ai_agent(
     rng: np.random.Generator,
     *,
-    strategy_path: Path | None,
+    strategy: Strategy | None,
     mode: str,
 ) -> Agent:
-    if strategy_path is None:
+    if strategy is None:
         return RandomAgent(rng)
-    strategy = load_strategy(strategy_path)
     return StrategyAgent(
         strategy=strategy,
         rng=rng,

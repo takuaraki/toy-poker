@@ -496,6 +496,21 @@ python -m toy_poker.examples.play_kuhn --human --strategy path/to/kuhn.json --se
 | 席 | `--seat` で Human の席を指定（既存と同様） |
 | モード | `StrategyAgent` は sample をデフォルト（オプションで argmax も可） |
 
+#### ハンドログ（M13）
+
+研究用に、人間 vs 学習済み戦略の 1 ハンドを自動保存する。
+
+| 項目 | 仕様 |
+| ------ | ------ |
+| 発火条件 | `--human` かつ `--strategy` 指定時（`--no-log` でオフ） |
+| 出力先 | `--log-dir`（デフォルト `hands/`） |
+| ファイル名 | `{game}_{YYYYMMDD_HHMMSS}.txt` と同 basename の `.json` |
+| `.txt` | メタデータヘッダ + 既存 `format_hand` 本文 |
+| `.json` | メタデータ + `returns` + `decisions[]` |
+| `decisions[]` | 各決定点の `player` / `infoset` / `legal_actions` / `action` / `label`。Strategy 側 infoset は確率も付与 |
+| シード | `--seed` 未指定時は実行時に生成した整数をログへ記録（再現用） |
+| 実装 | `runner/hand_log.py`（終了状態のリプレイで構築。`run_hand` は変更しない） |
+
 ### 8.6 GUI 対戦（Phase 3 拡張）
 
 Phase 3 の**必須完了条件には含めない**。CLI（§8.5）の後に着手してよい。
@@ -695,6 +710,7 @@ packages = ["toy_poker"]
 | # | タスク | 成果物 |
 | --- | -------- | -------- |
 | M11 | 人間 vs StrategyAgent CLI | `play_kuhn` / `play_leduc` に `--strategy`（§8.5） |
+| M13 | 対戦履歴ログ | `runner/hand_log.py` + CLI 自動保存（§8.5） |
 
 ### Phase 3 拡張（必須ではない）
 
@@ -714,3 +730,4 @@ packages = ["toy_poker"]
 | 2026-11-17 | `Strategy` 型を `core/types.py` に移動（CFR 非依存） |
 | 2026-11-17 | Phase 3（UX/I/O）を追加。CLI=M11、GUI=M12（Phase 3 拡張） |
 | 2026-11-25 | M11 実装: `play_kuhn` / `play_leduc` に `--strategy` / `--mode` |
+| 2026-11-30 | M13: 人間 vs Strategy の対戦履歴を txt/json で自動保存 |

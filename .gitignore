@@ -15,6 +15,9 @@ venv/
 .coverage
 htmlcov/
 
+### Research hand logs (local; force-add if needed)
+hands/
+
 ### macOS
 # Finder metadata
 .DS_Store

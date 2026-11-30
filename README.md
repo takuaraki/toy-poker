@@ -31,9 +31,10 @@ play-kuhn --hands 10 --seed 42
 play-kuhn --human
 play-kuhn --human --seat 1
 
-# Kuhn: 人間 vs 学習済み戦略
+# Kuhn: 人間 vs 学習済み戦略（履歴は hands/ に自動保存）
 play-kuhn --human --strategy strategies/kuhn.json
 play-kuhn --human --strategy strategies/kuhn.json --mode argmax --seat 1
+play-kuhn --human --strategy strategies/kuhn.json --no-log
 
 # Leduc も同様
 play-leduc
@@ -41,6 +42,8 @@ play-leduc --hands 10 --seed 42
 play-leduc --human
 play-leduc --human --strategy strategies/leduc.json
 ```
+
+`--human --strategy` 時は `hands/{game}_{timestamp}.txt` と `.json` を自動保存する（`--log-dir` / `--no-log` で制御）。
 
 ### 戦略 JSON の生成
 
