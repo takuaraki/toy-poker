@@ -12,7 +12,13 @@ license = { text = "MIT" }
 dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "pytest-cov>=4.0", "mypy>=1.8", "ruff>=0.3"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+    "mypy>=1.8",
+    "ruff>=0.3",
+    "pre-commit>=4.0",
+]
 
 [project.scripts]
 play-kuhn = "toy_poker.examples.play_kuhn:main"

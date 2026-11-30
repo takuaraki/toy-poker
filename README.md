@@ -12,6 +12,7 @@ Kuhn Poker（2 人）と Leduc Hold'em 向けの研究用トイポーカー環�
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
+pre-commit install   # コミット時に ruff check / format を自動実行
 ```
 
 ## クイックスタート
@@ -62,6 +63,9 @@ train-strategies --game leduc --iterations 1000
 ## 開発
 
 ```bash
+# 初回のみ: Git フックを有効化（GUI クライアントのコミットでも有効）
+pre-commit install
+
 # 通常のテスト（CI と同じ。slow を除外）
 pytest -m "not slow"
 
@@ -74,6 +78,9 @@ pytest
 mypy src/toy_poker
 ruff check src tests
 ruff format src tests
+
+# 全ファイルに対してフックを手動実行
+pre-commit run --all-files
 ```
 
 ## ドキュメント
