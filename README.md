@@ -34,6 +34,7 @@ play-kuhn --human --seat 1
 # Kuhn: 人間 vs 学習済み戦略（履歴は hands/ に自動保存）
 play-kuhn --human --strategy strategies/kuhn.json
 play-kuhn --human --strategy strategies/kuhn.json --mode argmax --seat 1
+play-kuhn --human --strategy strategies/kuhn.json --seat random
 play-kuhn --human --strategy strategies/kuhn.json --no-log
 
 # Leduc も同様

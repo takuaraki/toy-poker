@@ -137,6 +137,15 @@ def test_kuhn_human_vs_strategy_writes_hand_logs(
     assert "infoset" in payload["decisions"][0]
 
 
+def test_resolve_human_seat_random_is_reproducible() -> None:
+    assert play_kuhn._resolve_human_seat("0", make_rng(0)) == 0
+    assert play_kuhn._resolve_human_seat("1", make_rng(0)) == 1
+    seat_a = play_kuhn._resolve_human_seat("random", make_rng(7))
+    seat_b = play_kuhn._resolve_human_seat("random", make_rng(7))
+    assert seat_a == seat_b
+    assert seat_a in {0, 1}
+
+
 def test_kuhn_no_log_skips_files(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

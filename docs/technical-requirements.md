@@ -493,7 +493,7 @@ python -m toy_poker.examples.play_kuhn --human --strategy path/to/kuhn.json --se
 | ------ | ------ |
 | 戦略入力 | `load_strategy(path)` で JSON を読み、`StrategyAgent` に渡す |
 | 既存 `--human` | 戦略未指定時は従来どおり **RandomAgent** 相手 |
-| 席 | `--seat` で Human の席を指定（既存と同様） |
+| 席 | `--seat {0,1,random}` で Human の席を指定（`random` はシード由来で再現可） |
 | モード | `StrategyAgent` は sample をデフォルト（オプションで argmax も可） |
 
 #### ハンドログ（M13）

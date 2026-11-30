@@ -50,10 +50,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--seat",
-        type=int,
-        default=0,
-        choices=[0, 1],
-        help="seat when using --human (default: 0)",
+        choices=["0", "1", "random"],
+        default="0",
+        help="seat when using --human: 0, 1, or random (default: 0)",
     )
     parser.add_argument(
         "--strategy",
@@ -105,7 +104,7 @@ def main(argv: list[str] | None = None) -> None:
         _play_human_game(
             game,
             rng,
-            human_seat=args.seat,
+            human_seat=_resolve_human_seat(args.seat, rng),
             strategy_path=args.strategy,
             mode=args.mode,
             seed=seed,
@@ -186,6 +185,12 @@ def _play_human_game(
         txt_path, json_path = write_hand_log(log_dir, result, meta, strategy)
         print(f"Saved hand log: {txt_path}")
         print(f"Saved hand log: {json_path}")
+
+
+def _resolve_human_seat(seat: str, rng: np.random.Generator) -> int:
+    if seat == "random":
+        return int(rng.integers(0, 2))
+    return int(seat)
 
 
 def _build_ai_agent(
