@@ -34,15 +34,19 @@
 
 - 先行研究調査。搾取に関する論文を読んだ
   - Effective Short-Term Opponent Exploitation in Simplified Poker (Bret Hoehn, Finnegan Southey, Robert C. Holte, and Valeriy Bulitko / 2005)
+- 読みたい論文リスト作成。19本リストアップ。要絞り込み
 
 今日増えた研究資産：
 
 - Macのメモアプリに読んだ内容のメモ
+- 論文リスト
 
 次回の最初の一手：
 
-- 読むべき論文リストを作成する
-- 1つ読む
+- 論文リストの中から3本ピックアップ。直感でOK
+- 3本のアブストラクト読む
+- 最も興味のある1本読む
+- 他の検索ワードでGoogle Scholer検索。検索ワードはリストアップ済みのものから
 
 ## 2026-12-07
 
