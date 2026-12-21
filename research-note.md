@@ -26,6 +26,40 @@
 3. 新しい選択肢が優れている根拠はあるか？ 単に楽そうに見えているだけではないか？
 難しさを想像しているだけなら、まず今の課題に取り組んでみる。十分に取り組んだうえで方針を変えるのは問題ない。
 
+### 本業との折り合いについて
+
+大学院に在籍している間は、研究に比重を置く。
+フリーランスとして時間の裁量があること、これまでの仕事の経験、経済的な余裕を活かし、研究時間を積極的に確保する。
+本業の責任は果たすが、本業が順調に進んだときだけ研究するという考え方はやめる。
+週8時間は当面の目標とするが、上限ではない。将来的には最低8時間という感覚で研究に取り組める状態を目指す。
+
+## 2026-12-21
+
+現在の研究テーマ：人間の練習相手に最適なポーカーAI
+現在のフェーズ：先行研究調査。たまに実験環境整備
+
+- 先行研究調査のマイルストーン：調査上の問いを明らかにする
+  - ポーカーの実力はどう測定されているか。ある程度把握済み
+  - 少ない対戦数で運の影響をどう低減するか。DIVATなどを把握済み
+  - AIは相手の戦略をどう推定・搾取するか。ある程度把握済み
+  - 人間の相手戦略推定・搾取能力はどう測定されているか。要調査
+  - 練習相手AIによる戦略的能力の向上はどう研究されているか。要調査
+
+今日やったこと：
+
+- Abstractを3つ確認。1つは不発。2つが次読む対象
+　- Strategic adaptation of humans playing computer algorithms in a repeated constant-sum game (2013)
+  - Experimental investigation of human adaptation to change in agent's strategy through a competitive two-player game (2012)
+- Strategic adaptation of humans playing computer algorithms in a repeated constant-sum game (2013) を読んだ
+
+今日増えた研究資産：
+
+- 論文メモ
+
+次回の最初の一手：
+
+- Experimental investigation of human adaptation to change in agent's strategy through a competitive two-player game (2012) を読む
+
 ## 2026-12-16
 
 現在の研究テーマ：人間の練習相手に最適なポーカーAI
